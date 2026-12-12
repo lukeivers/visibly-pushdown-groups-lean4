@@ -91,7 +91,7 @@ def IsVPL (L : Language α) : Prop :=
 
 end Language
 
-namespace Arxiv.«2604.22375»
+namespace Arxiv2604_22375
 
 variable {G : Type*} [Group G]
 
@@ -141,4 +141,4 @@ theorem finite_of_isVPL_preimage_one (X : Set G) (hX : X.Finite)
     (hgen : Subgroup.closure X = ⊤) (h : (preimage X {1}).IsVPL) : Finite G := by
   sorry
 
-end Arxiv.«2604.22375»
+end Arxiv2604_22375

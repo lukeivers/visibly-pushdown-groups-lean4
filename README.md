@@ -20,9 +20,9 @@ v4.36.0 (`Mathlib.Computability.DFA`).
 
 | Result | Paper Reference | Declaration | Status & Novelty |
 |---|---|---|---|
-| **Conjecture 1** | Ciobanu–Turaev (2026), Conjecture 1 | `Arxiv.«2604.22375».isRegular_preimage_of_isVPL` | **Newly resolved open conjecture** (core Lean theorem drops `X.Finite`; internal finite-coset lemmas also drop `Fintype Γ`) |
-| **Theorem 2** | Ciobanu–Turaev (2026), Theorem 2 | `Arxiv.«2604.22375».isRegular_preimage_of_isVPLOver_of_not_isSymmetric` | Proved as an immediate corollary of Conjecture 1 |
-| **Theorem 1** | Ciobanu–Turaev (2026), Theorem 1 | `Arxiv.«2604.22375».finite_of_isVPL_preimage_one` | Proved as an immediate corollary (`S = {1}`); note that [`Rul1an/vpl-groups-lean`](https://github.com/Rul1an/vpl-groups-lean) ([`PALOMAR-2026-12-04-000095`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000095)) previously formalized Theorem 1 separately |
+| **Conjecture 1** | Ciobanu–Turaev (2026), Conjecture 1 | `Arxiv2604_22375.isRegular_preimage_of_isVPL` | **Newly resolved open conjecture** (core Lean theorem drops `X.Finite`; internal finite-coset lemmas also drop `Fintype Γ`) |
+| **Theorem 2** | Ciobanu–Turaev (2026), Theorem 2 | `Arxiv2604_22375.isRegular_preimage_of_isVPLOver_of_not_isSymmetric` | Proved as an immediate corollary of Conjecture 1 |
+| **Theorem 1** | Ciobanu–Turaev (2026), Theorem 1 | `Arxiv2604_22375.finite_of_isVPL_preimage_one` | Proved as an immediate corollary (`S = {1}`); note that [`Rul1an/vpl-groups-lean`](https://github.com/Rul1an/vpl-groups-lean) ([`PALOMAR-2026-12-04-000095`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000095)) previously formalized Theorem 1 separately |
 
 ### Stronger Hypothesis-Free Formulation
 
@@ -73,7 +73,7 @@ exhaustive dichotomy on the partition $\mathrm{kind} : \Sigma \to \{\mathrm{call
 - `VisiblyPushdownGroups/Defs.lean` — Byte-identical definitions block matching `Challenge.lean` and upstream `FormalConjectures` verbatim.
 - `VisiblyPushdownGroups/Proof.lean` — Complete, warning-free, sorry-free Lean 4 `module`-system proof (`0` warnings, `0` `sorry`, `0` `native_decide`, standard axioms `[propext, Quot.sound, Classical.choice]` only).
 - `VisiblyPushdownGroups.lean` — Library root re-exporting `Defs` and `Proof`.
-- `Solution.lean` — Connects all 3 advertised `Arxiv.«2604.22375».*` declarations to their complete proofs in `VisiblyPushdownGroups.Proof`.
+- `Solution.lean` — Connects all 3 advertised `Arxiv2604_22375.*` declarations to their complete proofs in `VisiblyPushdownGroups.Proof`.
 - `PREPRINT.md` — Standalone mathematical note presenting the proof for mathematicians.
 - `comparator.json` — Palomar Comparator configuration covering all 3 theorems with `definition_names: []` and standard axioms only.
 - `formalization.yaml` — Machine-validated `v0.4` Palomar metadata record.

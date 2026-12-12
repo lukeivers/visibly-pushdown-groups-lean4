@@ -86,9 +86,9 @@ related_formalizations:
 status:
   scope: >-
     All three advertised theorems in Challenge.lean
-    (Arxiv.«2604.22375».isRegular_preimage_of_isVPL,
-    Arxiv.«2604.22375».isRegular_preimage_of_isVPLOver_of_not_isSymmetric, and
-    Arxiv.«2604.22375».finite_of_isVPL_preimage_one) are proved in Solution.lean
+    (Arxiv2604_22375.isRegular_preimage_of_isVPL,
+    Arxiv2604_22375.isRegular_preimage_of_isVPLOver_of_not_isSymmetric, and
+    Arxiv2604_22375.finite_of_isVPL_preimage_one) are proved in Solution.lean
     with zero sorries, zero native_decide, zero custom axioms (standard Lean
     axioms propext, Quot.sound, and Classical.choice only), and zero definition
     holes. The core Lean theorem
@@ -141,7 +141,9 @@ fidelity:
     the definitions and statements into one Palomar Challenge module using Lean's
     module/@[expose] public section syntax, imports individual Mathlib modules
     instead of FormalConjecturesUtil, omits FormalConjectures @[category ...]
-    metadata attributes, and targets Lean/Mathlib v4.36.0 (upstream pins v4.33.1).
+    metadata attributes, exports the upstream guillemet namespace under the
+    canonical ASCII identifier Arxiv2604_22375 to satisfy Palomar's comparator
+    naming rules, and targets Lean/Mathlib v4.36.0 (upstream pins v4.33.1).
 
 review:
   status: "self-assessed"
@@ -158,10 +160,10 @@ review:
     (Lean default + leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron).
 
 alignment:
-  namespace: "Arxiv.«2604.22375»"
+  namespace: "Arxiv2604_22375"
   statements:
     - source: "Ciobanu–Turaev (2026), arXiv:2604.22375v1, Conjecture 1"
-      lean: "Arxiv.«2604.22375».isRegular_preimage_of_isVPL"
+      lean: "Arxiv2604_22375.isRegular_preimage_of_isVPL"
       module: "Solution"
       status: "proved"
       note: >-
@@ -170,12 +172,12 @@ alignment:
         subsets S ⊆ G (core Lean theorem drops X.Finite; internal private coset
         lemmas also drop Fintype Γ).
     - source: "Ciobanu–Turaev (2026), arXiv:2604.22375v1, Theorem 2"
-      lean: "Arxiv.«2604.22375».isRegular_preimage_of_isVPLOver_of_not_isSymmetric"
+      lean: "Arxiv2604_22375.isRegular_preimage_of_isVPLOver_of_not_isSymmetric"
       module: "Solution"
       status: "proved"
       note: "Immediate corollary of Conjecture 1."
     - source: "Ciobanu–Turaev (2026), arXiv:2604.22375v1, Theorem 1"
-      lean: "Arxiv.«2604.22375».finite_of_isVPL_preimage_one"
+      lean: "Arxiv2604_22375.finite_of_isVPL_preimage_one"
       module: "Solution"
       status: "proved"
       note: >-

@@ -49,7 +49,7 @@ finite DFA on `Fin |RCoset S|` accepting `preimage X S`.
 
 namespace VisiblyPushdownGroups
 
-open Arxiv.«2604.22375»
+open Arxiv2604_22375
 
 section ProofHelpers
 

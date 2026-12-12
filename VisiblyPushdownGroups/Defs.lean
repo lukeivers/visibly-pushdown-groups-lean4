@@ -87,7 +87,7 @@ def IsVPL (L : Language α) : Prop :=
 
 end Language
 
-namespace Arxiv.«2604.22375»
+namespace Arxiv2604_22375
 
 variable {G : Type*} [Group G]
 
@@ -116,4 +116,4 @@ def IsSymmetric {X : Set G} (kind : X × Bool → VPLetter) : Prop :=
     (∀ a, kind a = .call → kind (letterInv a) = .ret) ∧
     (∀ a, kind a = .ret → kind (letterInv a) = .call)
 
-end Arxiv.«2604.22375»
+end Arxiv2604_22375

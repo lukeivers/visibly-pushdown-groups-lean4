@@ -24,9 +24,9 @@
     "defs_byte_identical_with_VisiblyPushdownGroups_Defs": true
   },
   "verified_theorems": [
-    "Arxiv.\u00ab2604.22375\u00bb.isRegular_preimage_of_isVPL",
-    "Arxiv.\u00ab2604.22375\u00bb.isRegular_preimage_of_isVPLOver_of_not_isSymmetric",
-    "Arxiv.\u00ab2604.22375\u00bb.finite_of_isVPL_preimage_one"
+    "Arxiv2604_22375.isRegular_preimage_of_isVPL",
+    "Arxiv2604_22375.isRegular_preimage_of_isVPLOver_of_not_isSymmetric",
+    "Arxiv2604_22375.finite_of_isVPL_preimage_one"
   ],
   "permitted_axioms": [
     "propext",
@@ -34,17 +34,17 @@
     "Classical.choice"
   ],
   "axioms_observed": {
-    "Arxiv.\u00ab2604.22375\u00bb.isRegular_preimage_of_isVPL": [
+    "Arxiv2604_22375.isRegular_preimage_of_isVPL": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Arxiv.\u00ab2604.22375\u00bb.isRegular_preimage_of_isVPLOver_of_not_isSymmetric": [
+    "Arxiv2604_22375.isRegular_preimage_of_isVPLOver_of_not_isSymmetric": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "Arxiv.\u00ab2604.22375\u00bb.finite_of_isVPL_preimage_one": [
+    "Arxiv2604_22375.finite_of_isVPL_preimage_one": [
       "propext",
       "Classical.choice",
       "Quot.sound"

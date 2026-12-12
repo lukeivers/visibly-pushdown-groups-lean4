@@ -12,7 +12,7 @@ Theorem 1 of Ciobanu–Turaev (2026, `arXiv:2604.22375v1`) — to their complete
 Lean 4.36.0 proofs in `VisiblyPushdownGroups.Proof`.
 -/
 
-namespace Arxiv.«2604.22375»
+namespace Arxiv2604_22375
 
 variable {G : Type*} [Group G]
 
@@ -30,4 +30,4 @@ theorem finite_of_isVPL_preimage_one (X : Set G) (hX : X.Finite)
     (hgen : Subgroup.closure X = ⊤) (h : (preimage X {1}).IsVPL) : Finite G :=
   VisiblyPushdownGroups.finite_of_isVPL_preimage_one X hX hgen h
 
-end Arxiv.«2604.22375»
+end Arxiv2604_22375
