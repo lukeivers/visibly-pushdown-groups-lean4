@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Visibly Pushdown Languages in Groups: Resolution of Ciobanu–Turaev (2026) Conjecture 1"
+  description: >-
+    Machine-checked Lean 4.36.0 universal resolution of Conjecture 1 of Laura
+    Ciobanu and Daniel Turaev, "Visibly Pushdown Languages in Groups"
+    (arXiv:2604.22375v1, accepted to DLT 2026), matching the formal statements
+    in google-deepmind/formal-conjectures
+    (FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean and
+    FormalConjecturesForMathlib/Computability/VisiblyPushdown.lean) against
+    Mathlib's Mathlib.Computability.DFA. We prove unconditionally that for
+    every group G, every generating set X (without requiring X to be finite),
+    and every subset S ⊆ G, if the full preimage π⁻¹(S) is a visibly pushdown
+    language over Σ = X × Bool, then the left stabilizer
+    H = {h ∈ G | ∀ g, h·g ∈ S ↔ g ∈ S} has finite index (in fact the internal
+    coset-finiteness lemmas do not even use Fintype Γ, and mathematically
+    [G : H] ≤ 2^|σ|), and consequently π⁻¹(S) is regular
+    (isRegular_preimage_of_isVPL). Theorem 2
+    (isRegular_preimage_of_isVPLOver_of_not_isSymmetric) and Theorem 1
+    (finite_of_isVPL_preimage_one, previously formalized separately in
+    Rul1an/vpl-groups-lean / PALOMAR-2026-12-04-000095) follow immediately as
+    corollaries.
+  authors:
+    - "Luke Ivers"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Luke Ivers"
+
+classification:
+  arxiv:
+    - "math.GR"
+    - "cs.FL"
+  msc2020:
+    - "20F10"
+    - "68Q45"
+
+sources:
+  - title: "Universal resolution of Ciobanu–Turaev (2026) Conjecture 1 on visibly pushdown languages in groups"
+    authors:
+      - "Luke Ivers"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original self-contained Lean 4.36.0 proof resolving Conjecture 1
+      (isRegular_preimage_of_isVPL) unconditionally for all groups G and all
+      subsets S ⊆ G, without requiring X.Finite or Fintype Γ, via an exhaustive
+      dichotomy on whether some generator x ∈ X has both x and x⁻¹ as call
+      letters (empty-stack non-call coset orbit closure vs. call-only identity
+      padding). Theorem 2 and Theorem 1 follow immediately as corollaries.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+  - title: "Visibly Pushdown Languages in Groups"
+    authors:
+      - "Laura Ciobanu"
+      - "Daniel Turaev"
+    id: "https://arxiv.org/abs/2604.22375"
+    type: "preprint"
+    location: "arXiv:2604.22375v1 (2026), accepted to DLT 2026; Definition 1, Theorem 1, Theorem 2, Conjecture 1"
+    relationship: "background"
+    note: >-
+      Source paper proving Theorem 1 (word problem VPL implies G finite) and
+      Theorem 2 (non-symmetric VPL preimage is regular) and posing Conjecture 1
+      (every VPL full preimage π⁻¹(S) in a finitely generated group is regular).
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      All definitions (VPLetter, VPA, VPA.Step, VPA.Run, VPA.accepts,
+      Language.IsVPLOver, Language.IsVPL, letterVal, letterInv, proj, preimage,
+      IsSymmetric) and theorem statements match
+      FormalConjecturesForMathlib/Computability/VisiblyPushdown.lean and
+      FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean verbatim.
+  - id: "PALOMAR-2026-12-04-000095"
+    relationship: "other"
+    note: >-
+      Rul1an/vpl-groups-lean previously formalized Theorem 1
+      (finite_of_isVPL_preimage_one) separately. The present repository newly
+      resolves the open Conjecture 1 (isRegular_preimage_of_isVPL) and derives
+      Theorem 2 and Theorem 1 as direct corollaries.
+
+status:
+  scope: >-
+    All three advertised theorems in Challenge.lean
+    (Arxiv.«2604.22375».isRegular_preimage_of_isVPL,
+    Arxiv.«2604.22375».isRegular_preimage_of_isVPLOver_of_not_isSymmetric, and
+    Arxiv.«2604.22375».finite_of_isVPL_preimage_one) are proved in Solution.lean
+    with zero sorries, zero native_decide, zero custom axioms (standard Lean
+    axioms propext, Quot.sound, and Classical.choice only), and zero definition
+    holes. The core Lean theorem
+    (VisiblyPushdownGroups.isRegular_preimage_of_isVPL_unrestricted) drops
+    X.Finite while using upstream's Language.IsVPL (which carries Fintype Γ);
+    the internal private lemmas finite_rcoset_of_both_call and
+    finite_rcoset_of_no_both_call prove coset finiteness without Fintype Γ
+    (Lean proves Finite directly without stating the explicit 2^|σ| bound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+        - "OpenAI Codex"
+        - "Anthropic Claude"
+      framework: "Google Antigravity"
+      tool_setup: >-
+        AI-assisted mathematical proof discovery, Lean 4.36.0 formalization
+        against Mathlib v4.36.0, and independent cross-model mathematical and
+        upstream-fidelity audits under human direction.
+      cost:
+        wall_time: "1 day (2026-12-12)"
+        spend_usd: "subscription-based"
+        hardware: "local laptop (Apple Silicon) + API"
+      prompting_notes: >-
+        Targeted exact upstream FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean
+        definitions and statements with strict zero-sorry, zero-native_decide,
+        standard-axioms-only, and 6-kernel comparator verification gates, plus
+        independent cross-model audits against arXiv:2604.22375v1 Definition 1
+        and Mathlib.Computability.DFA.
+  spend_usd: "subscription-based"
+  notes: >-
+    Luke Ivers directed problem selection, verification criteria, provenance
+    checks, and repository packaging. AI agents assisted with proof discovery,
+    Lean 4.36.0 formalization, and independent cross-model audits (Codex and
+    Claude). Every theorem is independently kernel-checked by Lean 4.36.0,
+    leanchecker-paranoid, lean4lean, NanoDa, con-leche, and con-ron.
+
+fidelity:
+  divergences: >-
+    No mathematical divergences. All definitions and theorem types in
+    Challenge.lean match upstream FormalConjecturesForMathlib/Computability/VisiblyPushdown.lean
+    and FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean (importing
+    Language, DFA, and Language.IsRegular directly from Mathlib v4.36.0).
+    Packaging-only structural differences from upstream: Challenge.lean combines
+    the definitions and statements into one Palomar Challenge module using Lean's
+    module/@[expose] public section syntax, imports individual Mathlib modules
+    instead of FormalConjecturesUtil, omits FormalConjectures @[category ...]
+    metadata attributes, and targets Lean/Mathlib v4.36.0 (upstream pins v4.33.1).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Luke Ivers"
+  notes: >-
+    Independently audited across multiple AI model families (Codex and Claude)
+    against arXiv:2604.22375v1 Definition 1, live
+    google-deepmind/formal-conjectures, and Mathlib.Computability.DFA, finding
+    no mathematical flaws and matching the upstream definitions and paper
+    semantics. Mechanically verified with scripts/check-lean-sources.py,
+    scripts/validate-formalization.rb, zero-warning lake build, and lake
+    comparator --paranoid across all 6 verifier checks / 5 distinct kernels
+    (Lean default + leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron).
+
+alignment:
+  namespace: "Arxiv.«2604.22375»"
+  statements:
+    - source: "Ciobanu–Turaev (2026), arXiv:2604.22375v1, Conjecture 1"
+      lean: "Arxiv.«2604.22375».isRegular_preimage_of_isVPL"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Newly resolved open conjecture (removes the non-symmetric split
+        assumption of Theorem 2). Proved unconditionally for all groups G and
+        subsets S ⊆ G (core Lean theorem drops X.Finite; internal private coset
+        lemmas also drop Fintype Γ).
+    - source: "Ciobanu–Turaev (2026), arXiv:2604.22375v1, Theorem 2"
+      lean: "Arxiv.«2604.22375».isRegular_preimage_of_isVPLOver_of_not_isSymmetric"
+      module: "Solution"
+      status: "proved"
+      note: "Immediate corollary of Conjecture 1."
+    - source: "Ciobanu–Turaev (2026), arXiv:2604.22375v1, Theorem 1"
+      lean: "Arxiv.«2604.22375».finite_of_isVPL_preimage_one"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Direct corollary of the finite-index stabilizer bound applied to S = {1};
+        previously formalized separately in Rul1an/vpl-groups-lean
+        (PALOMAR-2026-12-04-000095).
+
+acknowledgements: >-
+  Thanks to Laura Ciobanu and Daniel Turaev for posing Conjecture 1 in
+  arXiv:2604.22375, to Rul1an for the earlier Lean formalization of Theorem 1
+  (PALOMAR-2026-12-04-000095), to the google-deepmind/formal-conjectures
+  contributors for formalizing the benchmark statements, to the Lean 4 and
+  Mathlib communities, and to the Palomar Registry maintainers.

@@ -1,0 +1,151 @@
+{
+  "ok": true,
+  "date_utc": "2026-12-12",
+  "package": "VisiblyPushdownGroups",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "v4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "challenge_file": {
+    "path": "Challenge.lean",
+    "lines": 144,
+    "bytes": 5975,
+    "sha256": "e9011d2c462a5cfd2973bc63c010426e4a2566e83fdbb830c872b178ff5ee508",
+    "is_module": true,
+    "imports": [
+      "Init",
+      "Mathlib.Algebra.BigOperators.Group.List.Defs",
+      "Mathlib.Algebra.Group.Subgroup.Lattice",
+      "Mathlib.Computability.DFA",
+      "Mathlib.Data.Fintype.Defs",
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.GroupTheory.OrderOfElement"
+    ],
+    "mathlib_only_imports": true,
+    "defs_byte_identical_with_VisiblyPushdownGroups_Defs": true
+  },
+  "verified_theorems": [
+    "Arxiv.\u00ab2604.22375\u00bb.isRegular_preimage_of_isVPL",
+    "Arxiv.\u00ab2604.22375\u00bb.isRegular_preimage_of_isVPLOver_of_not_isSymmetric",
+    "Arxiv.\u00ab2604.22375\u00bb.finite_of_isVPL_preimage_one"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "axioms_observed": {
+    "Arxiv.\u00ab2604.22375\u00bb.isRegular_preimage_of_isVPL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Arxiv.\u00ab2604.22375\u00bb.isRegular_preimage_of_isVPLOver_of_not_isSymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Arxiv.\u00ab2604.22375\u00bb.finite_of_isVPL_preimage_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "build": {
+    "exit_code": 0,
+    "warnings_on_VisiblyPushdownGroups_and_Solution": 0,
+    "expected_sorry_warnings_on_Challenge": 3
+  },
+  "comparator_6_kernels": {
+    "command": "lake comparator --config comparator.json --paranoid --inadvisably-no-sandbox",
+    "exit_code": 0,
+    "verdict": "Your solution is okay!",
+    "kernels": {
+      "lean_default": "accepted",
+      "lean_paranoid": "accepted",
+      "lean4lean": "accepted (checked 3972 declarations)",
+      "nanoda": "accepted",
+      "con_leche": "accepted (3971 declarations --verified)",
+      "con_ron": "accepted (3971 declarations --verified)"
+    }
+  },
+  "palomar_checks": {
+    "check_lean_sources_py": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "validate_formalization_rb": {
+      "exit_code": 0,
+      "output": "formalization.yaml contains no TEMPLATE values"
+    }
+  },
+  "files": {
+    ".gitignore": {
+      "bytes": 44,
+      "sha256": "47ac28a9cfa4ef516f31f47be1b3e5978fc61906db09dada6dbc87ec72dbc34a"
+    },
+    "Challenge.lean": {
+      "bytes": 5975,
+      "sha256": "e9011d2c462a5cfd2973bc63c010426e4a2566e83fdbb830c872b178ff5ee508"
+    },
+    "LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "PREPRINT.md": {
+      "bytes": 10980,
+      "sha256": "76ce34ff86b300c11ccb33ebe42c7cbe202e25af152ee366cc09af72988fc9d9"
+    },
+    "README.md": {
+      "bytes": 7159,
+      "sha256": "0e59323c2e57e2c60aa5e7f8940c9c366b90c42e620eed8808c167b13f6cd083"
+    },
+    "Solution.lean": {
+      "bytes": 1282,
+      "sha256": "b9a76d8edd745f8637ed852dc0a04dabb6f4ca4b21d7465d3bc0a88ad9e5fc74"
+    },
+    "VisiblyPushdownGroups/Defs.lean": {
+      "bytes": 4487,
+      "sha256": "1cd9f44e7799c6027def2b9d0f08cd6dfa150d288cb51a78fc272d3f35ed69ca"
+    },
+    "VisiblyPushdownGroups/Proof.lean": {
+      "bytes": 27977,
+      "sha256": "2c0b24df1491aa2f571ee9960bb7cb6196b38ada783bfea131fff42e45f3558c"
+    },
+    "VisiblyPushdownGroups.lean": {
+      "bytes": 91,
+      "sha256": "518a23bf9685b07c745be8a5594c98edea60b57d803a276825bf196a3fe69543"
+    },
+    "comparator.json": {
+      "bytes": 399,
+      "sha256": "a5f2d23db6b050941185854fe65768df48e738582c13ddde031ae926a6d17c10"
+    },
+    "formalization.yaml": {
+      "bytes": 8527,
+      "sha256": "9440e4310d6f9c36a14538a57db423701a6686f9c8ef47becbe127c6ee9b2950"
+    },
+    "lake-manifest.json": {
+      "bytes": 3155,
+      "sha256": "ba602894ba85156290002b1ff214a3b304df8377350bd85b4959714418eda75a"
+    },
+    "lakefile.toml": {
+      "bytes": 404,
+      "sha256": "68747b62df31016f0922b8bfd2f63472af7394fc0d203ed5b5ab443ff792ef3b"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "scripts/check-lean-sources.py": {
+      "bytes": 4057,
+      "sha256": "6919911f9905fcc9f01cac96e8c98a348a192a5550a10d127b0b3ced2d74bc5a"
+    },
+    "scripts/validate-formalization.rb": {
+      "bytes": 6215,
+      "sha256": "47eeb73febf48a2e23036e67f3223ea0562604139a7e97723c70cc4d5c269782"
+    },
+    "scripts/verify-comparator.sh": {
+      "bytes": 2363,
+      "sha256": "4fefa0e6c779448143b3164f56e96c3b6f719de67da335fa445127ab55f9b1e2"
+    }
+  }
+}
