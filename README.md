@@ -20,23 +20,30 @@ v4.36.0 (`Mathlib.Computability.DFA`).
 
 | Result | Paper Reference | Declaration | Status & Novelty |
 |---|---|---|---|
-| **Conjecture 1** | Ciobanu–Turaev (2026), Conjecture 1 | `Arxiv2604_22375.isRegular_preimage_of_isVPL` | **Newly resolved open conjecture** (core Lean theorem drops `X.Finite`; internal finite-coset lemmas also drop `Fintype Γ`) |
+| **Conjecture 1** | Ciobanu–Turaev (2026), Conjecture 1 | `Arxiv2604_22375.isRegular_preimage_of_isVPL` | Proof of Conjecture 1 (checked open in `arXiv:2604.22375v1` and `google-deepmind/formal-conjectures` on 2026-12-12; novelty outside those sources unknown). Compared declaration assumes `X.Finite` and `Language.IsVPL` (`Fintype Γ`) and proves qualitative regularity; internal lemmas separately drop `X.Finite` and `Fintype Γ` |
 | **Theorem 2** | Ciobanu–Turaev (2026), Theorem 2 | `Arxiv2604_22375.isRegular_preimage_of_isVPLOver_of_not_isSymmetric` | Proved as an immediate corollary of Conjecture 1 |
 | **Theorem 1** | Ciobanu–Turaev (2026), Theorem 1 | `Arxiv2604_22375.finite_of_isVPL_preimage_one` | Proved as an immediate corollary (`S = {1}`); note that [`Rul1an/vpl-groups-lean`](https://github.com/Rul1an/vpl-groups-lean) ([`PALOMAR-2026-12-04-000095`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000095)) previously formalized Theorem 1 separately |
 
-### Stronger Hypothesis-Free Formulation
+### Compared Declarations vs. Stronger Internal Lemmas
 
-The core Lean theorem (`VisiblyPushdownGroups.isRegular_preimage_of_isVPL_unrestricted`)
-proves Conjecture 1 for **any** group $G$, **any** generating set $X \subseteq G$
-(dropping `X.Finite`), and **any** subset $S \subseteq G$, using `Language.IsVPL`
-(which carries `Fintype Γ` as in upstream). The internal private lemmas
-(`finite_rcoset_of_both_call` and `finite_rcoset_of_no_both_call`) in fact prove
-finiteness of the right coset space $H \backslash G$ of the left stabilizer
+The three Comparator-checked declarations in `Challenge.lean` match upstream
+`google-deepmind/formal-conjectures` verbatim: they retain `X.Finite` and use
+`Language.IsVPL` / `Language.IsVPLOver` (which carry a finite stack alphabet
+`Fintype Γ`), and they assert **qualitative** regularity (existence of a
+finite-state DFA) and finiteness of `G` (without explicit cardinality bounds).
+
+Separately inside `VisiblyPushdownGroups/Proof.lean`, the internal theorem
+`VisiblyPushdownGroups.isRegular_preimage_of_isVPL_unrestricted` drops
+`X.Finite` (while retaining `Language.IsVPL` with `Fintype Γ`), and the
+internal private lemmas `finite_rcoset_of_both_call` and
+`finite_rcoset_of_no_both_call` prove qualitative `Finite` right coset space
+$H \backslash G$ of the left stabilizer
 $$H = \{h \in G \mid \forall g \in G,\; h g \in S \iff g \in S\}$$
-without `Fintype Γ` (requiring only `Fintype σ`); the mathematical exposition in
-[PREPRINT.md](PREPRINT.md) additionally notes the quantitative index bound
-$[G : H] \le 2^{|\sigma|}$ (Lean proves `Finite` directly rather than stating the
-explicit $2^{|\sigma|}$ bound).
+without `X.Finite` or `Fintype Γ` (requiring only `Fintype σ`). The
+accompanying mathematical exposition in [PREPRINT.md](PREPRINT.md) additionally
+derives the quantitative index/state/order bounds $[G : H] \le 2^{|\sigma|}$
+and $|G| \le 2^{|\sigma|}$, which are established in the mathematical proof
+rather than stated in the qualitative Comparator-checked Lean declarations.
 
 ## Proof Idea in Brief
 
